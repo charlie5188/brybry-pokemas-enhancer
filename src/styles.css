@@ -19,18 +19,6 @@ visibility: visible !important;
 transform: translateY(-2px) !important;
     }
 
-.brybry-tile-label {
-pointer-events: none;
-fill: #fff;
-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-font-weight: 800;
-letter-spacing: -0.2px;
-paint-order: stroke fill;
-stroke: rgba(0, 0, 0, .78);
-stroke-width: 2.1px;
-stroke-linejoin: round;
-    }
-
 #grid .be-move-level-shade {
 fill: #000;
 opacity: 0;

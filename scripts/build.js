@@ -28,10 +28,9 @@ async function readSource(relativePath) {
 }
 
 export async function buildUserscript({ write = true } = {}) {
-  const abbreviationFiles = supportedLocales.flatMap((locale) => [
-    `data/pomatools-abbreviations/${locale}-skills.json`,
-    `data/pomatools-abbreviations/${locale}-moves.json`,
-  ]);
+  // Only skill abbreviations are embedded: they power picker search. Move
+  // abbreviations existed for the old on-tile labels, which Brybry now draws itself.
+  const abbreviationFiles = supportedLocales.map((locale) => `data/pomatools-abbreviations/${locale}-skills.json`);
   const [metadata, css, noStatIncreasesIcon, statusConditionDefenseIcon, ...sources] = await Promise.all([
     readSource('metadata.txt'),
     readSource('styles.css'),
@@ -42,15 +41,13 @@ export async function buildUserscript({ write = true } = {}) {
   ]);
   const abbreviationSources = sources.slice(0, abbreviationFiles.length).map((value) => JSON.parse(value));
   const modules = sources.slice(abbreviationFiles.length);
-  const skillAbbreviations = Object.fromEntries(supportedLocales.map((locale, index) => [locale, abbreviationSources[index * 2]]));
-  const moveAbbreviations = Object.fromEntries(supportedLocales.map((locale, index) => [locale, abbreviationSources[index * 2 + 1]]));
+  const skillAbbreviations = Object.fromEntries(supportedLocales.map((locale, index) => [locale, abbreviationSources[index]]));
 
   const generatedData = [
     `const BRYBRY_ENHANCER_CSS = ${JSON.stringify(css)};`,
     `const NO_STAT_INCREASES_ICON_SRC = ${JSON.stringify(`data:image/png;base64,${noStatIncreasesIcon.trim()}`)};`,
     `const STATUS_CONDITION_DEFENSE_ICON_SRC = ${JSON.stringify(`data:image/png;base64,${statusConditionDefenseIcon.trim()}`)};`,
     `const POMATOOLS_SKILL_ABBR = Object.freeze(${JSON.stringify(skillAbbreviations)});`,
-    `const POMATOOLS_MOVE_ABBR = Object.freeze(${JSON.stringify(moveAbbreviations)});`,
   ].join('\n');
   const input = `(() => {\n'use strict';\n${generatedData}\n${modules.join('\n')}\n})();\n`;
   const result = await build({

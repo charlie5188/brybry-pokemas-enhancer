@@ -4,7 +4,6 @@ function queueRefresh() {
   requestAnimationFrame(() => {
     refreshQueued = false;
     guardPairRenderer();
-    addTileLabels();
     setupMoveTooltips();
     setupMoveLevelAvailability();
     setupResponsiveGrid();

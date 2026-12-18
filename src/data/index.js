@@ -368,10 +368,6 @@ async function loadTrainerData() {
     (entry.passiveSkillChildIds || []).map(String),
   ]));
   buildPairSkillIndex({ entries: [...trainerById.values()] }, monsterVariations, abilityPanels, abilityById, superawakenings);
-  tileAbbreviationByCellId = new Map((abilityPanels.entries || []).flatMap((panel) => {
-    const abbreviated = pomaTileAbbreviation(abilityById.get(String(panel.abilityId)), language());
-    return abbreviated ? [[String(panel.cellId), abbreviated]] : [];
-  }));
   moveInfoByCellId = new Map((abilityPanels.entries || []).flatMap((panel) => {
     const ability = abilityById.get(String(panel.abilityId));
     if (!ability) return [];
@@ -465,6 +461,15 @@ function searchableSkillTemplateText(value, locale, data) {
     .replace(/<br\s*\/?\s*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\[[^\]]+\]/g, ' ');
+}
+
+// PomaTools abbreviations are templates such as "Power +{{value}}"; the last
+// passive-ID digit is the skill rank. Used for passive-skill search text.
+function pomaTemplateValue(template, passiveId) {
+  const value = Math.abs(Number(passiveId)) % 10;
+  return String(template || '')
+    .replace(/{{value}}/g, String(value))
+    .replace(/{{plus}}/g, String(value + 1));
 }
 
 function passiveSkillSearchText(passiveId, locale) {

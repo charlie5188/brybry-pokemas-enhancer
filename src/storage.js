@@ -16,7 +16,6 @@ try {
   spoilerProtectionEnabled = preferences.spoilerProtection === true;
   gridBuildMemoryEnabled = preferences.gridBuildMemory !== false;
   zeroEnergyResetEnabled = preferences.zeroEnergyReset !== false;
-  gridLabelsEnabled = preferences.gridLabels !== false;
   detailedGridTooltipsEnabled = preferences.detailedGridTooltips !== false;
   responsiveGridEnabled = preferences.responsiveGrid !== false;
   finalBattleFormEnabled = preferences.finalBattleForm !== false;
@@ -44,7 +43,6 @@ function savePickerPreferences() {
       spoilerProtection: spoilerProtectionEnabled,
       gridBuildMemory: gridBuildMemoryEnabled,
       zeroEnergyReset: zeroEnergyResetEnabled,
-      gridLabels: gridLabelsEnabled,
       detailedGridTooltips: detailedGridTooltipsEnabled,
       responsiveGrid: responsiveGridEnabled,
       finalBattleForm: finalBattleFormEnabled,

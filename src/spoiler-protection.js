@@ -181,16 +181,6 @@ function ensureSettingsControl() {
       savePickerPreferences();
     },
   );
-  const labelsToggle = createSettingsToggle(
-    copy.gridLabels,
-    copy.gridLabelsDescription,
-    gridLabelsEnabled,
-    (enabled) => {
-      gridLabelsEnabled = enabled;
-      savePickerPreferences();
-      queueRefresh();
-    },
-  );
   const tooltipToggle = createSettingsToggle(
     copy.detailedGridTooltips,
     copy.detailedGridTooltipsDescription,
@@ -228,7 +218,6 @@ function ensureSettingsControl() {
     spoilerProtectionEnabled = false;
     gridBuildMemoryEnabled = true;
     zeroEnergyResetEnabled = true;
-    gridLabelsEnabled = true;
     detailedGridTooltipsEnabled = true;
     responsiveGridEnabled = true;
     finalBattleFormEnabled = true;
@@ -242,7 +231,6 @@ function ensureSettingsControl() {
     spoilerToggle.checkbox.checked = spoilerProtectionEnabled;
     buildMemoryToggle.checkbox.checked = gridBuildMemoryEnabled;
     zeroEnergyToggle.checkbox.checked = zeroEnergyResetEnabled;
-    labelsToggle.checkbox.checked = gridLabelsEnabled;
     tooltipToggle.checkbox.checked = detailedGridTooltipsEnabled;
     responsiveToggle.checkbox.checked = responsiveGridEnabled;
     finalFormToggle.checkbox.checked = finalBattleFormEnabled;
@@ -271,7 +259,6 @@ function ensureSettingsControl() {
     gridSection,
     buildMemoryToggle.row,
     zeroEnergyToggle.row,
-    labelsToggle.row,
     tooltipToggle.row,
     responsiveToggle.row,
     dataSection,

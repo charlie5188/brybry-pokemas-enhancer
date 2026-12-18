@@ -62,7 +62,6 @@ const COPY = {
     finalBattleForm: 'Open final battle form', finalBattleFormDescription: 'Show the transformed form when a Sync Pair has one clear battle form.',
     gridBuildMemory: 'Remember Grid builds', gridBuildMemoryDescription: 'Restore your tiles, Move Level and Energy Cap for each Sync Pair.',
     zeroEnergyReset: 'Select 0-Energy tiles after reset', zeroEnergyResetDescription: 'Keep free tiles selected when resetting a remembered Grid build.',
-    gridLabels: 'Grid tile labels', gridLabelsDescription: 'Show readable names directly on Sync Grid tiles.',
     detailedGridTooltips: 'Detailed Grid tooltips', detailedGridTooltipsDescription: 'Show verified extra values and related move details in tile tooltips.',
     responsiveGrid: 'Responsive Grid layout', responsiveGridDescription: 'Adapt Grid size and layout to the available screen space.',
     clearSavedBuilds: 'Clear saved Grid builds', clearSavedBuildsConfirm: 'Clear every saved Sync Grid build? This cannot be undone.',
@@ -108,7 +107,6 @@ const COPY = {
     finalBattleForm: 'Ouvrir la forme de combat finale', finalBattleFormDescription: 'Afficher la forme transformée si le Duo possède une seule forme de combat.',
     gridBuildMemory: 'Mémoriser les Plateaux', gridBuildMemoryDescription: 'Restaurer les cases, le niveau de capacité et la limite d’Énergie de chaque Duo.',
     zeroEnergyReset: 'Sélectionner les cases à 0 Énergie après réinitialisation', zeroEnergyResetDescription: 'Garder les cases gratuites sélectionnées lors de la réinitialisation.',
-    gridLabels: 'Libellés des cases', gridLabelsDescription: 'Afficher des noms lisibles directement sur les cases.',
     detailedGridTooltips: 'Infobulles détaillées', detailedGridTooltipsDescription: 'Afficher les valeurs vérifiées et les détails des capacités liées.',
     responsiveGrid: 'Plateau adaptatif', responsiveGridDescription: 'Adapter la taille et la disposition à l’espace disponible.',
     clearSavedBuilds: 'Effacer les Plateaux enregistrés', clearSavedBuildsConfirm: 'Effacer tous les Plateaux Duo enregistrés ? Cette action est irréversible.',
@@ -152,7 +150,6 @@ const COPY = {
     finalBattleForm: 'Letzte Kampfform öffnen', finalBattleFormDescription: 'Die verwandelte Form anzeigen, wenn es nur eine eindeutige Kampfform gibt.',
     gridBuildMemory: 'Steinbretter merken', gridBuildMemoryDescription: 'Felder, Attackenlevel und Energielimit für jedes Gefährtenpaar wiederherstellen.',
     zeroEnergyReset: '0-Energie-Felder nach Zurücksetzen wählen', zeroEnergyResetDescription: 'Kostenlose Felder beim Zurücksetzen ausgewählt lassen.',
-    gridLabels: 'Feldbeschriftungen', gridLabelsDescription: 'Lesbare Namen direkt auf dem Steinbrett anzeigen.',
     detailedGridTooltips: 'Detaillierte Tooltips', detailedGridTooltipsDescription: 'Verifizierte Zusatzwerte und verbundene Attackendetails anzeigen.',
     responsiveGrid: 'Adaptives Steinbrett', responsiveGridDescription: 'Größe und Layout an den verfügbaren Bildschirmplatz anpassen.',
     clearSavedBuilds: 'Gespeicherte Steinbretter löschen', clearSavedBuildsConfirm: 'Alle gespeicherten Steinbretter löschen? Dies kann nicht rückgängig gemacht werden.',
@@ -196,7 +193,6 @@ const COPY = {
     finalBattleForm: 'Abrir forma de combate final', finalBattleFormDescription: 'Mostrar la forma transformada si la pareja tiene una sola forma de combate.',
     gridBuildMemory: 'Recordar tableros', gridBuildMemoryDescription: 'Restaurar casillas, nivel de movimiento y límite de Energía de cada pareja.',
     zeroEnergyReset: 'Seleccionar casillas de 0 Energía al restablecer', zeroEnergyResetDescription: 'Mantener las casillas gratuitas seleccionadas al restablecer.',
-    gridLabels: 'Etiquetas de casillas', gridLabelsDescription: 'Mostrar nombres legibles directamente en las casillas.',
     detailedGridTooltips: 'Información detallada', detailedGridTooltipsDescription: 'Mostrar valores extra verificados y detalles de movimientos relacionados.',
     responsiveGrid: 'Tablero adaptable', responsiveGridDescription: 'Adaptar el tamaño y la disposición al espacio disponible.',
     clearSavedBuilds: 'Borrar tableros guardados', clearSavedBuildsConfirm: '¿Borrar todos los tableros guardados? Esta acción no se puede deshacer.',
@@ -240,7 +236,6 @@ const COPY = {
     finalBattleForm: 'Apri la forma finale in lotta', finalBattleFormDescription: 'Mostra la forma trasformata se l’Unità ha una sola forma di lotta.',
     gridBuildMemory: 'Ricorda le Griglie', gridBuildMemoryDescription: 'Ripristina caselle, livello mossa e limite Energia per ogni Unità.',
     zeroEnergyReset: 'Seleziona caselle a 0 Energia dopo il reset', zeroEnergyResetDescription: 'Mantiene selezionate le caselle gratuite al reset.',
-    gridLabels: 'Etichette delle caselle', gridLabelsDescription: 'Mostra nomi leggibili direttamente sulle caselle.',
     detailedGridTooltips: 'Tooltip dettagliati', detailedGridTooltipsDescription: 'Mostra valori extra verificati e dettagli delle mosse correlate.',
     responsiveGrid: 'Griglia adattiva', responsiveGridDescription: 'Adatta dimensione e disposizione allo spazio disponibile.',
     clearSavedBuilds: 'Cancella le Griglie salvate', clearSavedBuildsConfirm: 'Cancellare tutte le Griglie Unità salvate? L’operazione non è annullabile.',
@@ -315,7 +310,6 @@ const COPY = {
     finalBattleForm: '最終バトルフォルムを開く', finalBattleFormDescription: 'バトル中の変化先が1つだけの場合、その姿を最初に表示します。',
     gridBuildMemory: 'ボード構成を記憶', gridBuildMemoryDescription: 'バディーズごとのパネル、わざレベル、エネルギー上限を復元します。',
     zeroEnergyReset: 'リセット後に消費0パネルを選択', zeroEnergyResetDescription: '構成をリセットしても無料パネルを選択したままにします。',
-    gridLabels: 'パネル名を表示', gridLabelsDescription: 'ボードのパネルに読みやすい名前を直接表示します。',
     detailedGridTooltips: '詳細なツールチップ', detailedGridTooltipsDescription: '確認済みの追加値と関連わざの詳細を表示します。',
     responsiveGrid: 'レスポンシブ表示', responsiveGridDescription: '利用可能な画面領域に合わせてボードを調整します。',
     clearSavedBuilds: '保存したボード構成を消去', clearSavedBuildsConfirm: '保存したすべてのボード構成を消去しますか？ 元に戻せません。',
@@ -361,7 +355,6 @@ const COPY = {
     finalBattleForm: '최종 배틀 폼으로 열기', finalBattleFormDescription: '전투 중 변신 형태가 하나뿐인 경우 해당 형태를 먼저 표시합니다.',
     gridBuildMemory: '보드 구성 기억', gridBuildMemoryDescription: '버디즈별 패널, 기술 레벨 및 에너지 한도를 복원합니다.',
     zeroEnergyReset: '초기화 후 0 에너지 패널 선택', zeroEnergyResetDescription: '초기화해도 무료 패널을 선택된 상태로 유지합니다.',
-    gridLabels: '패널 이름 표시', gridLabelsDescription: '보드 패널에 읽기 쉬운 이름을 직접 표시합니다.',
     detailedGridTooltips: '상세 도움말', detailedGridTooltipsDescription: '검증된 추가 수치와 관련 기술 세부 정보를 표시합니다.',
     responsiveGrid: '반응형 보드 레이아웃', responsiveGridDescription: '사용 가능한 화면 공간에 맞게 크기와 배치를 조정합니다.',
     clearSavedBuilds: '저장된 보드 구성 삭제', clearSavedBuildsConfirm: '저장된 모든 보드 구성을 삭제할까요? 되돌릴 수 없습니다.',
@@ -437,7 +430,6 @@ const COPY = {
     finalBattleForm: '預設開啟最終戰鬥形態', finalBattleFormDescription: '若拍組只有一種明確的戰鬥變身形態，進入時先顯示該形態。',
     gridBuildMemory: '記住拍組盤配置', gridBuildMemoryDescription: '為每個拍組還原已選格子、招式等級與能量上限。',
     zeroEnergyReset: '重設後選取 0 能量格', zeroEnergyResetDescription: '重設已記住的拍組盤時保留免費格的選取狀態。',
-    gridLabels: '拍組盤格子標籤', gridLabelsDescription: '直接在拍組盤格子上顯示易讀名稱。',
     detailedGridTooltips: '詳細拍組盤提示', detailedGridTooltipsDescription: '在格子提示中顯示已驗證的額外數值與相關招式詳情。',
     responsiveGrid: '自適應拍組盤版面', responsiveGridDescription: '依可用螢幕空間調整拍組盤尺寸與版面。',
     clearSavedBuilds: '清除已儲存的拍組盤配置', clearSavedBuildsConfirm: '要清除所有已儲存的拍組盤配置嗎？此操作無法復原。',
@@ -510,21 +502,6 @@ const EXCLUSIVITY_OPTIONS = [
   { value: '6', icon: 'icon_rotate', labels: { en: 'Mix', fr: 'Mix', de: 'Mix', es: 'Mix', it: 'Mix', ja: 'ミックス', ko: '믹스', zh: '混合' } },
   { value: '7', icon: 'icon_masterex', labels: { en: 'EX Fair', fr: 'Festival EX', de: 'EX-Festival', es: 'Festival EX', it: 'Festival EX', ja: 'EXフェス', ko: 'EX페스티벌', zh: 'EX慶典' } },
 ];
-
-const TRAINER_MOVE_LABELS = {
-  en: 'Trainer move', fr: 'Capacité Dresseur', de: 'Trainer-Attacke', es: 'Movimiento Entrenador',
-  it: 'Mossa Allenatore', ja: 'T技', ko: '트레이너 기술', zh: '訓練家招式',
-};
-const SYNC_POWER_TILE_LABELS = {
-  en: 'Sync: Power +{value}',
-  fr: 'Capacité Duo : Puissance +{value}',
-  de: 'GA: Stärke +{value}',
-  es: 'Mov. comp.: Potencia +{value}',
-  it: 'Unimossa: Potenza +{value}',
-  ja: 'B技: 威力+{value}',
-  ko: '버디즈 기술: 위력 +{value}',
-  zh: '拍組招式：威力+{value}',
-};
 
 function language() {
   const normalizeLocale = (value) => {

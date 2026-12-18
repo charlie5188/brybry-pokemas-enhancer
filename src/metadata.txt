@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Brybry Pokemas Enhancer
 // @namespace    https://pokemon.brybry.ch/
-// @version      1.11.158
-// @description  Adds readable sync-grid labels, persistent builds, sorting and skill filters to the Sync Pair picker.
+// @version      1.11.159
+// @description  Adds detailed sync-grid tooltips, persistent builds, sorting and skill filters to the Sync Pair picker.
 // @match        https://pokemon.brybry.ch/masters/duo.html*
 // @homepageURL  https://github.com/charlie5188/brybry-pokemas-enhancer
 // @supportURL   https://github.com/charlie5188/brybry-pokemas-enhancer/issues

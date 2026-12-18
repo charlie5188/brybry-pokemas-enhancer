@@ -81,7 +81,6 @@ const settingsStorageSource = await readFile(path.join(projectRoot, 'src/storage
 for (const preference of [
   'gridBuildMemory',
   'zeroEnergyReset',
-  'gridLabels',
   'detailedGridTooltips',
   'responsiveGrid',
   'finalBattleForm',
@@ -93,7 +92,6 @@ const settingsSource = await readFile(path.join(projectRoot, 'src/spoiler-protec
 for (const setting of [
   'gridBuildMemory',
   'zeroEnergyReset',
-  'gridLabels',
   'detailedGridTooltips',
   'responsiveGrid',
   'finalBattleForm',
@@ -213,6 +211,7 @@ for (const [name, patterns, positiveDocument] of capabilityPatternChecks) {
   );
 }
 const dataIndexSource = await readFile(path.join(projectRoot, 'src/data/index.js'), 'utf8');
+assert.match(dataIndexSource, /function pomaTemplateValue\(/, 'Passive-skill search needs pomaTemplateValue after the on-tile labels were removed.');
 assert.match(
   dataIndexSource,
   /pairSkillSearchDocuments\(pair, categoryLocale, false\)/,
@@ -1136,12 +1135,7 @@ assert.equal(multiplierContext.statusEffectReductionForCheck(17020409), 90, 'Les
 assert.equal(multiplierContext.statusEffectReductionForCheck(18040604), null, 'Ordinary activation-chance skills must not receive a redundant effect-reduction value.');
 assert.equal(multiplierContext.powerMultiplierForCheck(99999999), null, 'Unknown effects must not guess a multiplier.');
 const gridContext = {
-  SYNC_POWER_TILE_LABELS: {
-    en: 'Sync: Power +{value}',
-    ja: 'B技: 威力+{value}',
-  },
   moveInfoByCellId: new Map(),
-  tileAbbreviationByCellId: new Map(),
   moveNameByLocale: { ja: new Map([
     ['8201', 'カントーの分析'],
     ['8211', 'シンオウの結束'],
@@ -1154,7 +1148,7 @@ const gridContext = {
 };
 vm.createContext(gridContext);
 gridContext.MOVE_LEVEL_ICON_BASE = 'https://pomasters.github.io/SyncPairsTracker/images/';
-vm.runInContext(`${gridSource}\nthis.normalizeGridLabelForCheck = normalizeGridLabel; this.syncPowerTileLabelForCheck = syncPowerTileLabel; this.displayTileNameForCheck = displayTileName; this.requiredMoveLevelForCheck = requiredMoveLevel; this.moveLevelIconUrlForCheck = moveLevelIconUrl; this.fieldDurationInfoForCheck = fieldDurationInfo; this.maxEnergyCapForMoveLevelForCheck = maxEnergyCapForMoveLevel; this.tooltipIncludesPercentageForCheck = tooltipIncludesPercentage; this.appendDamageReductionForCheck = appendDamageReduction; this.relatedMovesForTooltipForCheck = relatedMovesForTooltip; this.powerBoostMoveScopeForCheck = powerBoostMoveScope;`, gridContext);
+vm.runInContext(`${gridSource}\nthis.normalizeGridLabelForCheck = normalizeGridLabel; this.requiredMoveLevelForCheck = requiredMoveLevel; this.moveLevelIconUrlForCheck = moveLevelIconUrl; this.fieldDurationInfoForCheck = fieldDurationInfo; this.maxEnergyCapForMoveLevelForCheck = maxEnergyCapForMoveLevel; this.tooltipIncludesPercentageForCheck = tooltipIncludesPercentage; this.appendDamageReductionForCheck = appendDamageReduction; this.relatedMovesForTooltipForCheck = relatedMovesForTooltip; this.powerBoostMoveScopeForCheck = powerBoostMoveScope;`, gridContext);
 const powerScopeFixtures = new Map([
   [1, { name: 'ＥＦ時威力上昇３', description: 'フィールドがエレキフィールドのときは技の威力をあげる' }],
   [2, { name: 'ＥＦ時Ｂ技威力上昇５', description: 'フィールドがエレキフィールドのときはバディーズわざの威力をあげる' }],
@@ -1194,16 +1188,6 @@ assert.equal(
   'T技:威力+25(強) !',
   'Grid labels must render Latin text, spaces, and ASCII punctuation at half width.',
 );
-assert.equal(gridContext.syncPowerTileLabelForCheck({ isSyncPowerBoost: true, abilityValue: 25 }, 'ja'), 'B技: 威力+25');
-assert.equal(gridContext.syncPowerTileLabelForCheck({ isSyncPowerBoost: true, abilityValue: 40 }, 'en'), 'Sync: Power +40');
-assert.equal(gridContext.syncPowerTileLabelForCheck({ isSyncPowerBoost: false, abilityValue: 25 }, 'ja'), '');
-const syncTile = { dataset: { cellId: 'sync-power', tileName: 'Full Sync Move Name: Power +25' } };
-gridContext.moveInfoByCellId.set('sync-power', { isSyncPowerBoost: true, abilityValue: 25 });
-assert.equal(gridContext.displayTileNameForCheck(syncTile, syncTile.dataset.tileName), 'B技: 威力+25');
-assert.equal(syncTile.dataset.tileName, 'Full Sync Move Name: Power +25', 'Full Sync Move name must remain available to the tooltip.');
-const regularTile = { dataset: { cellId: 'regular-power', tileName: 'Thunderbolt: Power +3' } };
-gridContext.moveInfoByCellId.set('regular-power', { isSyncPowerBoost: false, abilityValue: 3 });
-assert.equal(gridContext.displayTileNameForCheck(regularTile, regularTile.dataset.tileName), 'Thunderbolt: Power +3');
 assert.equal(gridContext.requiredMoveLevelForCheck({ dataset: { level: '4' } }), 4);
 assert.equal(gridContext.requiredMoveLevelForCheck({ dataset: {} }), 1, 'Tiles without data-level must default to move level 1.');
 assert.equal(gridContext.moveLevelIconUrlForCheck(5), 'https://pomasters.github.io/SyncPairsTracker/images/5.png');
