@@ -80,5 +80,8 @@ let windowResizeBound = false;
 let retainedSyncGridSection = null;
 let gridMemoryObserver = null;
 let observedMemoryGrid = null;
+let observedMemoryPairId = '';
+// The pair whose content is on screen; the select changes before its data loads.
+let renderedPairId = '';
 let restoringGridBuild = false;
 let gridSaveQueued = false;

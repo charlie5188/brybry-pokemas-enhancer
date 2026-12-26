@@ -281,7 +281,7 @@ const sectionOrderingContext = {
 };
 vm.createContext(sectionOrderingContext);
 vm.runInContext(
-  `${sectionOrderingGridSource}\nthis.setupSectionOrderingForCheck = setupSectionOrdering; this.moveSyncGridBeforeStatsForCheck = moveSyncGridBeforeStats; this.guardPairRendererForCheck = guardPairRenderer; this.selectFinalBattleFormForCheck = selectFinalBattleForm;`,
+  `${sectionOrderingGridSource}\nthis.setupSectionOrderingForCheck = setupSectionOrdering; this.moveSyncGridBeforeStatsForCheck = moveSyncGridBeforeStats; this.guardPairRendererForCheck = guardPairRenderer; this.selectFinalBattleFormForCheck = selectFinalBattleForm; this.gridTilePolygonForCheck = gridTilePolygon;`,
   sectionOrderingContext,
 );
 sectionOrderingContext.setupSectionOrderingForCheck();
@@ -304,6 +304,34 @@ sectionOrderingContext.guardPairRendererForCheck();
 sectionOrderingContext.window.setPairInfos('next-pair');
 assert.equal(guardedRendererCalls, 1, 'The guarded pair renderer must preserve Brybry\'s original render call.');
 assert.equal(gridSectionForCheck.parentElement, gridHomeForCheck, 'Every direct pair render must return the Grid to its stable host before Brybry clears pair content.');
+// Brybry now renders after an asynchronous download. A refresh in between moves
+// the Grid back into the pair content, so the actual renderer must be guarded.
+let gridParentDuringRender = null;
+sectionOrderingContext.window.setPairInfos = () => {};
+sectionOrderingContext.window.renderPairInfos = () => { gridParentDuringRender = gridSectionForCheck.parentElement; };
+sectionOrderingContext.guardPairRendererForCheck();
+sectionOrderingContext.window.setPairInfos('async-pair');
+sectionOrderingContext.moveSyncGridBeforeStatsForCheck();
+assert.equal(gridSectionForCheck.parentElement, activePairContentForCheck, 'A refresh during the download must be able to move the Grid.');
+sectionOrderingContext.window.renderPairInfos('async-pair');
+assert.equal(gridParentDuringRender, gridHomeForCheck, 'The Grid must be home when a delayed pair render clears pair content.');
+assert.equal(sectionOrderingContext.renderedPairId, 'async-pair', 'The guard must record which pair is on screen.');
+// Decorative polygons inside a visual tile share the interactive polygon's
+// transform, so the lookup must only consider groups without data-cell-id.
+const tileForCheck = { getAttribute: () => 'translate(1, 2)' };
+const interactivePolygonForCheck = { parentElement: { getAttribute: () => 'translate(1, 2)' } };
+const otherPolygonForCheck = { parentElement: { getAttribute: () => 'translate(9, 9)' } };
+const polygonGridForCheck = {
+  querySelectorAll(selector) {
+    assert.equal(selector, 'g:not([data-cell-id]) > polygon', 'Decorative tile polygons must be excluded.');
+    return [otherPolygonForCheck, interactivePolygonForCheck];
+  },
+};
+assert.equal(
+  sectionOrderingContext.gridTilePolygonForCheck(tileForCheck, polygonGridForCheck),
+  interactivePolygonForCheck,
+  'A tile must resolve to its own interactive polygon.',
+);
 const selectedFormsForCheck = [];
 sectionOrderingContext.finalBattleFormEnabled = true;
 sectionOrderingContext.location = { href: 'https://pokemon.brybry.ch/masters/duo.html?pair=42' };

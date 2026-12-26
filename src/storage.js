@@ -87,7 +87,9 @@ function currentMaxEnergyCap() {
 
 function saveCurrentGridBuild(grid = observedMemoryGrid) {
   if (!gridBuildMemoryEnabled || restoringGridBuild || !grid?.isConnected) return;
-  const pairId = currentPairId();
+  // While another pair is downloading, the select already names that pair but
+  // this Grid still belongs to the previous one.
+  const pairId = observedMemoryPairId;
   if (!pairId) return;
   const builds = readSavedGridBuilds();
   const selectedCellIds = Array.from(grid.querySelectorAll('g[data-cell-id][selected]'), (cell) => cell.dataset.cellId);
@@ -113,10 +115,7 @@ function queueGridBuildSave() {
 }
 
 function selectRememberedGridCell(cell, grid) {
-  const transform = cell.getAttribute('transform');
-  const polygon = Array.from(grid.querySelectorAll('polygon:not(.be-move-level-shade)'))
-    .find((candidate) => candidate.parentElement?.getAttribute('transform') === transform);
-  polygon?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  gridTilePolygon(cell, grid)?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
 }
 
 function selectZeroEnergyGridCells(grid) {
@@ -161,7 +160,8 @@ function setupGridBuildMemory() {
 
   gridMemoryObserver?.disconnect();
   observedMemoryGrid = grid;
-  const pairId = currentPairId();
+  const pairId = renderedPairId || currentPairId();
+  observedMemoryPairId = pairId;
   const sharedBuild = new URL(location.href).searchParams.has('build');
   const remembered = normalizedGridBuild(readSavedGridBuilds()[pairId]);
 

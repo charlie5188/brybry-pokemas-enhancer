@@ -368,14 +368,21 @@ function appendGridTooltipDetails(tile, moveInfo) {
   repositionGridTooltip(tooltip, tile);
 }
 
+function gridTilePolygon(tile, grid) {
+  // Brybry draws each tile twice: a visual group carrying data-cell-id, which
+  // can hold decorative polygons, and a separate group with the same transform
+  // whose polygon receives the pointer events. Only the latter is interactive.
+  const transform = tile.getAttribute('transform');
+  return Array.from(grid.querySelectorAll('g:not([data-cell-id]) > polygon'))
+    .find((candidate) => candidate.parentElement?.getAttribute('transform') === transform);
+}
+
 function setupMoveTooltips() {
   const grid = document.getElementById('grid');
   if (!grid) return;
-  const polygons = Array.from(grid.querySelectorAll('polygon'));
   grid.querySelectorAll('g[data-cell-id]').forEach((tile) => {
     const moveInfo = moveInfoByCellId.get(String(tile.dataset.cellId));
-    const transform = tile.getAttribute('transform');
-    const polygon = polygons.find((candidate) => candidate.parentElement?.getAttribute('transform') === transform);
+    const polygon = gridTilePolygon(tile, grid);
     if (!polygon || polygon.dataset.beMoveTooltipBound === 'true') return;
     polygon.dataset.beMoveTooltipBound = 'true';
     polygon.addEventListener('mouseenter', () => {
@@ -534,21 +541,26 @@ function restoreSyncGridHome() {
 }
 
 function guardPairRenderer() {
-  const pairRenderer = window.setPairInfos;
+  // Brybry downloads a pair's Grid data before rendering it, so setPairInfos()
+  // can return long before renderPairInfos() empties #syncPairDiv. Guard the
+  // synchronous renderer; older page versions only expose setPairInfos().
+  const rendererName = typeof window.renderPairInfos === 'function' ? 'renderPairInfos' : 'setPairInfos';
+  const pairRenderer = window[rendererName];
   if (typeof pairRenderer !== 'function' || pairRenderer.beGridGuard) return;
 
   function guardedPairRenderer(...args) {
-    // Brybry empties #syncPairDiv synchronously in setPairInfos(). The Grid is
-    // temporarily placed inside that element, so it must be returned home
-    // before every pair render—not just before selected navigation events.
+    // The Grid is temporarily placed inside the element Brybry empties, so it
+    // must be returned home immediately before every pair render. Doing so only
+    // on navigation is too early: a refresh during the download moves it back.
     restoreSyncGridHome();
     const result = pairRenderer.apply(this, args);
+    renderedPairId = String(args[0] || '');
     selectFinalBattleForm(args[0]);
     return result;
   }
 
   guardedPairRenderer.beGridGuard = true;
-  window.setPairInfos = guardedPairRenderer;
+  window[rendererName] = guardedPairRenderer;
 }
 
 function selectFinalBattleForm(pairId) {
