@@ -281,7 +281,7 @@ const sectionOrderingContext = {
 };
 vm.createContext(sectionOrderingContext);
 vm.runInContext(
-  `${sectionOrderingGridSource}\nthis.setupSectionOrderingForCheck = setupSectionOrdering; this.moveSyncGridBeforeStatsForCheck = moveSyncGridBeforeStats; this.guardPairRendererForCheck = guardPairRenderer; this.selectFinalBattleFormForCheck = selectFinalBattleForm; this.gridTilePolygonForCheck = gridTilePolygon;`,
+  `${sectionOrderingGridSource}\nthis.setupSectionOrderingForCheck = setupSectionOrdering; this.moveSyncGridBeforeStatsForCheck = moveSyncGridBeforeStats; this.guardPairRendererForCheck = guardPairRenderer; this.selectFinalBattleFormForCheck = selectFinalBattleForm; this.gridTilePolygonForCheck = gridTilePolygon; this.responsiveGridScaleForCheck = responsiveGridScale;`,
   sectionOrderingContext,
 );
 sectionOrderingContext.setupSectionOrderingForCheck();
@@ -332,6 +332,15 @@ assert.equal(
   interactivePolygonForCheck,
   'A tile must resolve to its own interactive polygon.',
 );
+const gridSizeForCheck = {
+  naturalWidth: 639, naturalHeight: 990, tileScale: 1.5, availableWidth: 650,
+  viewportWidth: 1024, viewportHeight: 768, headerHeight: 62,
+};
+const gridScaleForCheck = (overrides) => sectionOrderingContext.responsiveGridScaleForCheck({ ...gridSizeForCheck, ...overrides });
+assert.ok(990 * gridScaleForCheck() <= 768 - 62, 'A tall Grid must shrink to fit below the header.');
+assert.ok(639 * gridScaleForCheck({ availableWidth: 400 }) <= 400, 'A Grid must never exceed the available width.');
+assert.equal(gridScaleForCheck({ availableWidth: 9000, viewportWidth: 9000, viewportHeight: 9000 }), 1.5, 'Tiles must not exceed 2.25 times their layout size.');
+assert.equal(gridScaleForCheck({ viewportWidth: 600, availableWidth: 9000 }), 1, 'Narrow screens must not enlarge the Grid.');
 const selectedFormsForCheck = [];
 sectionOrderingContext.finalBattleFormEnabled = true;
 sectionOrderingContext.location = { href: 'https://pokemon.brybry.ch/masters/duo.html?pair=42' };

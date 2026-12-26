@@ -1151,6 +1151,15 @@ display: none;
 
     .be-grid-wrapper { min-width: 0; }
     .be-grid-wrapper > #gridDiv { margin-inline: auto; }
+    .be-grid-wrapper > #gridDiv.be-grid-scaled {
+height: var(--be-grid-height) !important;
+width: var(--be-grid-width) !important;
+    }
+    .be-grid-wrapper > #gridDiv.be-grid-scaled > svg {
+transform: scale(var(--be-grid-scale)) !important;
+transform-origin: top left !important;
+transition: none !important;
+    }
 
     #pairSearchModal .be-modal-layout {
 display: flex;

@@ -449,34 +449,45 @@ function setupMoveLevelAvailability() {
   updateMoveLevelAvailability();
 }
 
+function responsiveGridScale({ naturalWidth, naturalHeight, tileScale, availableWidth, viewportWidth, viewportHeight, headerHeight }) {
+  const widthScale = availableWidth / naturalWidth;
+  if (viewportWidth < 700) return Math.min(1, widthScale);
+  // Use the visible area below the fixed header, never the Grid's current
+  // scroll position: that changes between refreshes and would resize the Grid.
+  const availableHeight = Math.max(360, viewportHeight - headerHeight - 24);
+  // Brybry may draw tiles larger than their 69x60 layout; cap the final tile
+  // size rather than multiplying that enlargement.
+  return Math.min(widthScale, availableHeight / naturalHeight, 2.25 / tileScale);
+}
+
 function resizeGrid() {
   if (!responsiveGridEnabled) return;
   const svg = document.querySelector('#gridDiv > svg');
   const gridDiv = svg?.parentElement;
   const wrapper = gridDiv?.parentElement;
-  if (!svg || !gridDiv || !wrapper) return;
+  if (!svg || !gridDiv || !wrapper || gridDiv.dataset.beManualZoom === 'true') return;
 
   const naturalWidth = Number.parseFloat(svg.getAttribute('width')) || svg.viewBox.baseVal.width;
   const naturalHeight = Number.parseFloat(svg.getAttribute('height')) || svg.viewBox.baseVal.height;
   const availableWidth = Math.max(0, wrapper.clientWidth - 8);
   if (!naturalWidth || !naturalHeight || !availableWidth) return;
 
-  const roomyViewport = window.innerWidth >= 700;
-  const remainingHeight = Math.max(
-    360,
-    window.innerHeight - wrapper.getBoundingClientRect().top - 20,
-    window.innerHeight - 40,
-  );
-  const widthScale = availableWidth / naturalWidth;
-  const heightScale = remainingHeight / naturalHeight;
-  const scale = roomyViewport
-    ? Math.max(1, Math.min(widthScale, heightScale, 2.25))
-    : Math.min(1, widthScale);
+  const scale = responsiveGridScale({
+    naturalWidth,
+    naturalHeight,
+    tileScale: naturalWidth / (svg.viewBox.baseVal?.width || naturalWidth),
+    availableWidth,
+    viewportWidth: window.innerWidth,
+    viewportHeight: window.innerHeight,
+    headerHeight: document.getElementById('headerBody')?.offsetHeight || 0,
+  });
 
-  svg.style.setProperty('transform', `scale(${scale})`, 'important');
-  svg.style.transformOrigin = 'top left';
-  gridDiv.style.width = `${naturalWidth * scale}px`;
-  gridDiv.style.height = `${naturalHeight * scale}px`;
+  // Brybry's own ResizeObserver keeps writing inline sizes. Stylesheet rules
+  // marked !important read these variables, so the two never fight visibly.
+  gridDiv.style.setProperty('--be-grid-scale', String(scale));
+  gridDiv.style.setProperty('--be-grid-width', `${naturalWidth * scale}px`);
+  gridDiv.style.setProperty('--be-grid-height', `${naturalHeight * scale}px`);
+  gridDiv.classList.add('be-grid-scaled');
 }
 
 function setupResponsiveGrid() {
@@ -491,11 +502,8 @@ function setupResponsiveGrid() {
     responsiveGrid = null;
     wrapper.classList.remove('be-grid-wrapper');
     picker.classList.remove('be-grid-picker');
-    const svg = document.querySelector('#gridDiv > svg');
-    svg?.style.removeProperty('transform');
-    if (svg) svg.style.transformOrigin = '';
-    gridDiv.style.removeProperty('width');
-    gridDiv.style.removeProperty('height');
+    // Brybry's own inline size applies again once the override is gone.
+    gridDiv.classList.remove('be-grid-scaled');
     return;
   }
 
@@ -507,6 +515,14 @@ function setupResponsiveGrid() {
     responsiveGrid = wrapper;
     gridResizeObserver = new ResizeObserver(() => requestAnimationFrame(resizeGrid));
     gridResizeObserver.observe(wrapper);
+    // Hand sizing back to Brybry's pinch zoom until the next Grid is rendered.
+    wrapper.addEventListener('touchstart', (event) => {
+      if (event.touches.length !== 2) return;
+      const zoomedGrid = document.getElementById('gridDiv');
+      if (!zoomedGrid) return;
+      zoomedGrid.dataset.beManualZoom = 'true';
+      zoomedGrid.classList.remove('be-grid-scaled');
+    }, { capture: true, passive: true });
   }
   if (!windowResizeBound) {
     windowResizeBound = true;
